@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viv.IA - Condor Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { 
+            background: rgba(255,255,255,0.1); 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card { 
+            background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px; 
+            border-radius: 10px; 
+            margin-bottom: 20px;
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 15px; 
+            margin: 20px 0;
+        }
+        .metric-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .metric-value { 
+            font-size: 28px; 
+            font-weight: bold; 
+            color: #4ade80;
+            margin: 10px 0;
+        }
+        .metric-label { 
+            font-size: 12px; 
+            color: #94a3b8;
+        }
+        .btn {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn:hover { opacity: 0.9; }
+        .alert {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .alert-title { 
+            font-weight: bold; 
+            color: #22c55e;
+            margin-bottom: 5px;
+        }
+        select, input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th {
+            background: rgba(255,255,255,0.1);
+            font-weight: bold;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .badge-green { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .badge-yellow { background: rgba(250, 204, 21, 0.2); color: #facc15; }
+        .badge-blue { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 style="color: #fff;">🧠 Viv.IA | Condor</h1>
+                <p style="font-size: 12px; color: #94a3b8;">Inteligência Competitiva • Previsão de Demanda • Oportunidades de Crescimento</p>
+            </div>
+            <div>
+                <span class="badge badge-green">✓ Sistema Online</span>
+                <span class="badge badge-blue">ERP Sincronizado</span>
+            </div>
+        </div>
+
+        <!-- Alertas de Oportunidades -->
+        <div class="card">
+            <h2 style="margin-bottom: 15px;">💡 Oportunidades de Crescimento Detectadas</h2>
+            
+            <div class="alert">
+                <div class="alert-title">📈 Pintura Imobiliária - Home Centers</div>
+                <div style="font-size: 14px;">
+                    Crescimento 25% demanda detectada - Construção Civil aquecida
+                    <br><strong style="color: #22c55e;">Impacto: +R$ 125.000/mês</strong>
+                    <br>→ Aumentar disponibilidade e negociar espaços maiores
+                </div>
+            </div>
+
+            <div class="alert">
+                <div class="alert-title">🗺️ Centro-Oeste - Gap de Mercado</div>
+                <div style="font-size: 14px;">
+                    Gap de 45% no Centro-Oeste vs concorrência
+                    <br><strong style="color: #22c55e;">Impacto: +R$ 185.000/mês</strong>
+                    <br>→ Desenvolver distribuidores regionais exclusivos
+                </div>
+            </div>
+
+            <div class="alert">
+                <div class="alert-title">📚 Pintura Artística - Volta às Aulas</div>
+                <div style="font-size: 14px;">
+                    Oportunidade em 85% dos clientes B2B
+                    <br><strong style="color: #22c55e;">Impacto: +R$ 95.000/mês</strong>
+                    <br>→ Criar kits escolares e campanhas direcionadas
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel de Previsão -->
+        <div class="card">
+            <h2 style="margin-bottom: 15px;">📊 Previsão de Demanda por Grupo de Produtos</h2>
+            
+            <div style="margin: 20px 0;">
+                <select>
+                    <option>Pintura Imobiliária</option>
+                    <option>Pintura Artística</option>
+                    <option>Limpeza Profissional</option>
+                    <option>Higiene & Beleza</option>
+                </select>
+                <select>
+                    <option>Distribuidores</option>
+                    <option>Home Centers</option>
+                    <option>E-commerce B2B</option>
+                    <option>Atacarejos</option>
+                </select>
+                <select>
+                    <option>Sudeste</option>
+                    <option>Sul</option>
+                    <option>Centro-Oeste</option>
+                    <option>Nordeste</option>
+                </select>
+                <button class="btn">🔮 Gerar Previsão com IA</button>
+            </div>
+
+            <!-- Sinais Externos -->
+            <div class="grid">
+                <div class="metric-box">
+                    <div style="color: #3b82f6;">📅 Calendário</div>
+                    <div class="metric-value" style="color: #3b82f6;">Black Friday</div>
+                    <div class="metric-label">+25% demanda esperada</div>
+                </div>
+                <div class="metric-box">
+                    <div style="color: #06b6d4;">🌧️ Clima</div>
+                    <div class="metric-value" style="color: #06b6d4;">Chuvas Sul</div>
+                    <div class="metric-label">-12% pintura externa</div>
+                </div>
+                <div class="metric-box">
+                    <div style="color: #a855f7;">📣 Mídia</div>
+                    <div class="metric-value" style="color: #a855f7;">3 Campanhas</div>
+                    <div class="metric-label">+8% awareness</div>
+                </div>
+                <div class="metric-box">
+                    <div style="color: #22c55e;">📈 Economia</div>
+                    <div class="metric-value" style="color: #22c55e;">PIB +2.1%</div>
+                    <div class="metric-label">Construção +4.5%</div>
+                </div>
+            </div>
+
+            <!-- KPIs de Previsão -->
+            <div class="grid">
+                <div class="metric-box">
+                    <div class="metric-value">R$ 850k</div>
+                    <div class="metric-label">Demanda próx. 30 dias</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #facc15;">R$ 213k</div>
+                    <div class="metric-label">Potencial adicional</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #3b82f6;">42</div>
+                    <div class="metric-label">Clientes com gap</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #a855f7;">+18%</div>
+                    <div class="metric-label">Crescimento esperado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Oportunidades por Canal -->
+        <div class="card">
+            <h2 style="margin-bottom: 15px;">🎯 Oportunidades por Canal de Venda</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Canal</th>
+                        <th>Share Atual</th>
+                        <th>Crescimento</th>
+                        <th>Potencial Demanda</th>
+                        <th>Margem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>E-commerce B2B</strong></td>
+                        <td>15%</td>
+                        <td><span class="badge badge-green">+35%</span></td>
+                        <td style="color: #22c55e; font-weight: bold;">R$ 5.8M/ano</td>
+                        <td>38%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Atacarejos</strong></td>
+                        <td>10%</td>
+                        <td><span class="badge badge-yellow">+22%</span></td>
+                        <td style="color: #facc15; font-weight: bold;">R$ 2.1M/ano</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Home Centers</strong></td>
+                        <td>25%</td>
+                        <td><span class="badge badge-blue">+18%</span></td>
+                        <td style="color: #3b82f6; font-weight: bold;">R$ 3.2M/ano</td>
+                        <td>32%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Distribuidores</strong></td>
+                        <td>45%</td>
+                        <td><span class="badge badge-blue">+12%</span></td>
+                        <td style="color: #3b82f6; font-weight: bold;">R$ 4.5M/ano</td>
+                        <td>28%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Resumo Total -->
+        <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.1)); border: 2px solid #22c55e;">
+            <h2 style="color: #22c55e; margin-bottom: 20px;">💰 Resumo de Oportunidades Totais</h2>
+            <div class="grid">
+                <div class="metric-box">
+                    <div class="metric-value">R$ 23.4M</div>
+                    <div class="metric-label">Potencial Total Anual</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #facc15;">127</div>
+                    <div class="metric-label">Clientes com Gap</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #3b82f6;">45%</div>
+                    <div class="metric-label">Gap Centro-Oeste</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #a855f7;">92%</div>
+                    <div class="metric-label">Acurácia Previsão</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 20px; color: #64748b; font-size: 12px;">
+            © 2025 VitexBI • Viv.IA Platform™ • ML + Sinais Externos + ERP/WMS
+        </div>
+    </div>
+</body>
+</html>
